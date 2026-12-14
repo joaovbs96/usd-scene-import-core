@@ -1,0 +1,26 @@
+{
+  "Plugins": [
+    {
+      "Info": {
+        "Types": {
+          "UsdExampleMeshFileFormat": {
+            "bases": ["SdfFileFormat"],
+            "displayName": "Example mesh file (import only)",
+            "extensions": ["exmesh"],
+            "formatId": "exmesh",
+            "primary": true,
+            "supportsReading": true,
+            "supportsWriting": false,
+            "supportsEditing": false,
+            "target": "usd"
+          }
+        }
+      },
+      "LibraryPath": "@PLUG_INFO_LIBRARY_PATH@",
+      "Name": "usdExampleMesh",
+      "ResourcePath": ".",
+      "Root": "@PLUG_INFO_ROOT@",
+      "Type": "library"
+    }
+  ]
+}

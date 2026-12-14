@@ -1,0 +1,10 @@
+# Build trees, logs, downloaded test scenes and machine-local settings.
+/build*/
+/local/
+/out/
+CMakeUserPresets.json
+__pycache__/
+*.pyc
+.vs/
+.vscode/
+/.hygiene-allow

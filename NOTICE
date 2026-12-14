@@ -1,0 +1,64 @@
+usd-scene-import-core
+Copyright 2025-2026 João Vítor Silva
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes (licence files under third_party):
+- pugixml (https://pugixml.org/) by Arseny Kapoulkine, version 1.16, MIT
+  licence (pugixml/LICENSE.md);
+- tinyobjloader (https://github.com/tinyobjloader/tinyobjloader) by Syoyo
+  Fujita and contributors, version 2.0.1, MIT licence (tinyobjloader/LICENSE),
+  with the fast_float 8.0.2 it embeds by Daniel Lemire and contributors (MIT
+  licence, or Apache License 2.0 or Boost Software License 1.0;
+  tinyobjloader/fast_float/LICENSE-MIT, LICENSE-APACHE, LICENSE-BOOST);
+- tinyply (https://github.com/ddiakopoulos/tinyply) by Dimitri Diakopoulos,
+  version 3.0, public domain (2-clause BSD licence where that is not
+  recognised; in tinyply.h);
+- stb_image and stb_image_write (https://github.com/nothings/stb) by Sean
+  Barrett and contributors, public domain or MIT licence (stb/LICENSE);
+- tinyexr (https://github.com/syoyo/tinyexr) by Syoyo Fujita and contributors,
+  version 1.0.13, BSD 3-Clause licence (tinyexr/LICENSE), with the OpenEXR
+  code it includes, Copyright (c) 2002-2004 Industrial Light & Magic, a
+  division of Lucas Digital Ltd. LLC, BSD 3-Clause licence (in tinyexr.h);
+- miniz (https://github.com/richgel999/miniz), shipped with tinyexr, by Rich
+  Geldreich, Tenacious Software LLC, RAD Game Tools and Valve Software,
+  version 11.0.2, MIT licence
+  (tinyexr/deps/miniz/LICENSE), built when zlib is not found.
+
+The table of named metals in src/io/conductor.cpp is derived data
+from ComplexIorData.hpp of the Tungsten renderer by Benedikt Bitterli
+(https://github.com/tunabrain/tungsten), Copyright (c) 2014 Benedikt Bitterli, zlib licence:
+RGB complex indices of refraction (the measured spectra integrated to linear sRGB); no code
+is copied. The CuZn row integrates the spectra of pbrt-v4 (https://github.com/mmp/pbrt-v4,
+Apache License 2.0) the same way. The Tungsten licence:
+
+    This software is provided 'as-is', without any express or implied warranty.
+    In no event will the authors be held liable for any damages arising from
+    the use of this software.
+
+    Permission is granted to anyone to use this software for any purpose,
+    including commercial applications, and to alter it and redistribute it
+    freely, subject to the following restrictions:
+
+    1. The origin of this software must not be misrepresented; you must not
+       claim that you wrote the original software. If you use this software in
+       a product, an acknowledgment in the product documentation would be
+       appreciated but is not required.
+    2. Altered source versions must be plainly marked as such, and must not be
+       misrepresented as being the original software.
+    3. This notice may not be removed or altered from any source distribution.
+
+The equal-area octahedral mapping and its pixel wrap in src/io/equal_area.cpp
+are derived from pbrt-v4 (https://github.com/mmp/pbrt-v4, Apache License 2.0;
+pbrt is Copyright(c) 1998-2020 Matt Pharr, Wenzel Jakob, and Greg Humphreys),
+which takes the mapping from Clarberg, "Fast Equal-Area Mapping of the
+(Hemi)Sphere using SIMD".
+
+The polynomial fit of the GGX directional albedo in src/io/microfacet.cpp is
+derived from mx_ggx_dir_albedo_analytic of MaterialX
+(https://github.com/AcademySoftwareFoundation/MaterialX, Apache License 2.0;
+Copyright Contributors to the MaterialX Project).
+
+The sigmoid-polynomial spectral uplift in src/io/spectrum_uplift.cpp uses the
+form and the idea of Jakob and Hanika, "A Low-Dimensional Function Space for
+Efficient Spectral Upsampling" (2019), as used by pbrt-v4.

@@ -1,0 +1,8 @@
+* text=auto
+
+# Vendored code is kept byte for byte as released.
+third_party/** -text
+
+# Test fixtures and golden files are kept byte for byte: error tests check
+# line and column numbers.
+tests/data/** -text

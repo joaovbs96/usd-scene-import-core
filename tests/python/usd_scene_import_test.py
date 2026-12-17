@@ -142,13 +142,27 @@ def read_golden(path):
 _NUMBER = re.compile(r"(?<![\w.])[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?(?![\w.])")
 
 
+# A list op written as `add` at the start of a line (`add references = ...`).
+_ADD_LIST_OP = re.compile(r"^(\s*)add(?= [A-Za-z_])", re.M)
+
+
+def same_list_ops(text):
+    """`text` with each `add` list op written as `append`. OpenUSD 26.11
+    writes the references of a flattened stage as `append references`, where
+    26.08 wrote `add references`; both add the same items, so golden files
+    compare equal with either."""
+    return _ADD_LIST_OP.sub(r"\1append", text)
+
+
 def same_usda(a, b, tol=1e-14):
     """True when two usda texts are equal up to the last digits of their
-    non-integer numbers: the texts with every number masked are equal,
+    non-integer numbers and the spelling of `add` list ops (same_list_ops):
+    the texts with every number masked are equal,
     integers are equal, and other numbers differ by at most `tol` relative to
     max(1, |x|). Platforms print the same double with a different last digit
     when their maths libraries round differently (sin(pi / 4) is
     0.7071067811865475 or ...476), so golden files are compared this way."""
+    a, b = same_list_ops(a), same_list_ops(b)
     if _NUMBER.sub("#", a) != _NUMBER.sub("#", b):
         return False
     for x, y in zip(_NUMBER.findall(a), _NUMBER.findall(b)):
